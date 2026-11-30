@@ -28,6 +28,13 @@ export default function App() {
 
   const room = ROOMS.find(r => r.id === roomId)!;
 
+  function invalidateDecision() {
+    setResult(null);
+    setReason(null);
+    setExplanation('');
+    setError('');
+  }
+
   function check() {
     setExplanation('');
     setError('');
@@ -75,15 +82,15 @@ export default function App() {
       <section className="panel" aria-label="Availability request">
         <div className="row">
           <label>Room
-            <select value={roomId} onChange={e => { setRoomId(e.target.value); setResult(null); setExplanation(''); }}>
+            <select value={roomId} onChange={e => { setRoomId(e.target.value); invalidateDecision(); }}>
               {ROOMS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
             </select>
           </label>
-          <label>Current time<input type="time" value={now} onChange={e => setNow(e.target.value)} /></label>
-          <label>Start<input type="time" value={start} onChange={e => setStart(e.target.value)} /></label>
-          <label>End<input type="time" value={end} disabled={endOfDay} onChange={e => setEnd(e.target.value)} /></label>
-          <label className="inline"><input type="checkbox" checked={endOfDay} onChange={e => setEndOfDay(e.target.checked)} /> Ends at 24:00</label>
-          <label className="inline"><input type="checkbox" checked={blocked} onChange={e => setBlocked(e.target.checked)} /> Room blocked</label>
+          <label>Current time<input type="time" value={now} onChange={e => { setNow(e.target.value); invalidateDecision(); }} /></label>
+          <label>Start<input type="time" value={start} onChange={e => { setStart(e.target.value); invalidateDecision(); }} /></label>
+          <label>End<input type="time" value={end} disabled={endOfDay} onChange={e => { setEnd(e.target.value); invalidateDecision(); }} /></label>
+          <label className="inline"><input type="checkbox" checked={endOfDay} onChange={e => { setEndOfDay(e.target.checked); invalidateDecision(); }} /> Ends at 24:00</label>
+          <label className="inline"><input type="checkbox" checked={blocked} onChange={e => { setBlocked(e.target.checked); invalidateDecision(); }} /> Room blocked</label>
         </div>
         <button onClick={check}>Check availability</button>
         {error && <p className="error" role="alert">{error}</p>}

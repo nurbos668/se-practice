@@ -14,7 +14,7 @@ export type ExplanationOutput = { explanation: string };
 export type ExplanationAdapter = (input: ExplanationInput) => Promise<unknown> | unknown;
 
 export const SYSTEM_INSTRUCTION =
-  'Explain only the supplied availability status and reason in at most two short sentences. Use only the supplied room label and times. Do not add bookings, people, dates, policies, or other facts. Never change or contradict the deterministic status. Return JSON with one string field: explanation.';
+  'For this input, use the deterministic isAvailable value as the only source of status. Use reasonCode only to explain that status. Do not invent people, bookings, dates, times, policies, or other facts; mention only the supplied room and times. Write no more than two sentences and 280 characters. The explanation must explicitly say available or unavailable as appropriate. Return one JSON object containing only the explanation string.';
 
 const REASONS: readonly ReasonCode[] = [
   'invalid_time', 'past_time', 'too_long', 'room_blocked', 'overlap', 'available',

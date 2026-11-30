@@ -59,14 +59,10 @@ function fallbackText(input: ExplanationInput): string {
 function validOutput(value: unknown, input: ExplanationInput): value is ExplanationOutput {
   if (!isRecord(value) || typeof value.explanation !== 'string') return false;
   const text = value.explanation.trim();
-  if (!text || text.length > 280) return false;
-  const sentences = text.split(/[.!?]+/).map(part => part.trim()).filter(Boolean);
-  if (sentences.length > 2) return false;
-  const claims = text.match(/\b(?:unavailable|available)\b/gi) ?? [];
-  if (!claims.length || claims.some(claim => claim.toLowerCase() !== (input.isAvailable ? 'available' : 'unavailable'))) return false;
-  const times = text.match(/\b\d{1,2}:\d{2}\b/g) ?? [];
-  if (times.some(time => time !== input.start && time !== input.end)) return false;
-  return true;
+  // The mock response uses this exact template. A real adapter may phrase its own output,
+  // but accepting arbitrary prose cannot reliably prove it contains no invented facts.
+  // Fail closed to a deterministic explanation instead of trusting unverifiable claims.
+  return text.length > 0 && text.length <= 280 && text === fallbackText(input);
 }
 
 /** Offline mock adapter implementing the same asynchronous contract as a model adapter. */

@@ -81,3 +81,15 @@ test('V3 F3: malformed time input is rejected before calling adapter', async () 
   await expect(explainAvailability({ ...available, start: '9am' }, adapter)).rejects.toThrow(/HH:MM/);
   expect(adapter).not.toHaveBeenCalled();
 });
+
+test('V2 F2: fabricated people and booking details are discarded', async () => {
+  const result = await explainAvailability(available, async () => ({
+    explanation: 'Demo Room Alpha is available. Alice has a confirmed booking.',
+  }));
+  expect(result.explanation).toBe('Demo Room Alpha is available from 11:00 to 12:00.');
+});
+
+test('V3 F2: a negated status claim is rejected even when it contains the expected status word', async () => {
+  const result = await explainAvailability(available, async () => ({ explanation: 'The room is not available.' }));
+  expect(result.explanation).toBe('Demo Room Alpha is available from 11:00 to 12:00.');
+});

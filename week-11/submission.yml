@@ -1,0 +1,59 @@
+# week-11/submission.yml — factual declaration for this lab run.
+schema: 1
+week: "11"
+
+student:
+  name: "Tajikossov Nurbolsyn"
+  student_id: "24B032042"
+  github: "nurbos668"
+
+assistant:
+  tool: "Manus coding assistant"
+  model: "not displayed"
+  environment: "other"
+
+reviewer:
+  tool: "Manus read-only review subagent"
+  model: "not displayed"
+  same_model_as_builder: "yes"
+
+project:
+  starting_point: "week-10"
+  baseline_commit: "cfb201e"
+  language: "ts"
+  vitest: "3.2.4"
+
+feature:
+  adapter: "mock"
+  timeout_ms: 1200
+  prompt_chosen: "B"
+
+counts:
+  tests_baseline: 20
+  tests_final: 34
+  cases_run: 9
+  findings_verified: 3
+  findings_confirmed: 3
+
+decision:
+  fixed: [V1, V2]
+  demo_ready: "yes"
+
+checker:
+  pass: 26
+  fail: 1
+  error: 0
+  commit: "47f33b7"
+  known_fails: [L12]
+
+review_findings:
+  - "V1: stale availability status when request inputs change in app/src/App.tsx"
+  - "V2: fabricated person and booking facts accepted by app/src/explain.ts"
+  - "V3: negated status wording passed output check in app/src/explain.ts"
+
+honesty:
+  changes_reviewed_by_me: "no"
+  no_key_in_browser: "yes"
+  review_was_read_only: "yes"
+  outputs_unedited: "yes"
+  ai_usage_disclosed: "yes"

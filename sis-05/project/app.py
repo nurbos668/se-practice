@@ -4,12 +4,13 @@ import math
 
 def calculate_share(total, people):
     """Return the amount each person pays."""
-    if (
-        isinstance(total, bool)
-        or not isinstance(total, (int, float))
-        or not math.isfinite(total)
-        or total < 0
-    ):
+    if isinstance(total, bool) or not isinstance(total, (int, float)):
+        raise ValueError("total amount must be a finite, non-negative number")
+    try:
+        is_finite = math.isfinite(total)
+    except OverflowError:
+        is_finite = False
+    if not is_finite or total < 0:
         raise ValueError("total amount must be a finite, non-negative number")
     if isinstance(people, bool) or not isinstance(people, int) or people <= 0:
         raise ValueError("number of people must be a positive integer")

@@ -30,6 +30,10 @@ class TestSplitSimple(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_share(math.nan, 2)
 
+    def test_R2_oversized_integer_total_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_share(10**10000, 2)
+
     def test_AC5_bad_text_shows_error_without_traceback(self):
         output = io.StringIO()
         with patch("builtins.input", side_effect=["not-a-number", "2"]):

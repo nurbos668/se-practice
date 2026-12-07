@@ -1,7 +1,10 @@
 import math
+import io
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
-from app import calculate_share
+from app import calculate_share, main
 
 
 class TestSplitSimple(unittest.TestCase):
@@ -26,6 +29,13 @@ class TestSplitSimple(unittest.TestCase):
     def test_R2_non_finite_total_rejected(self):
         with self.assertRaises(ValueError):
             calculate_share(math.nan, 2)
+
+    def test_AC5_bad_text_shows_error_without_traceback(self):
+        output = io.StringIO()
+        with patch("builtins.input", side_effect=["not-a-number", "2"]):
+            with redirect_stdout(output):
+                main()
+        self.assertIn("Invalid input:", output.getvalue())
 
 
 if __name__ == "__main__":

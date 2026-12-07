@@ -7,8 +7,8 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   const request = {
     requestCode: document.querySelector('#request-code').value.trim(),
-    seatsRequested: Number(document.querySelector('#seats-requested').value),
-    seatsAvailable: Number(document.querySelector('#seats-available').value),
+    seatsRequested: document.querySelector('#seats-requested').valueAsNumber,
+    seatsAvailable: document.querySelector('#seats-available').valueAsNumber,
   };
   const invalid = validateRequest(request);
   if (invalid) { show(invalid, true); return; }

@@ -1,0 +1,51 @@
+# sis-05/submission.yml — facts for this SIS.
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: "Tajikossov Nurbolsyn"
+  student_id: "24B032042"
+  group: "Monday 16:00–19:00"
+  github: "nurbos668"
+
+assistant:
+  tool: "Manus coding assistant and read-only review subagent"
+  model: "not displayed"
+
+project:
+  name: "SplitSimple"
+  language: "python"
+  origin: "other"
+  baseline_commit: "a64db57"
+
+counts:
+  findings: 6
+  risks: 5
+  risks_confirmed: 5
+  exchanges: 3
+
+decision:
+  pattern: "not-warranted"
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: "conditional"
+
+checker:
+  pass: 22
+  fail: 1
+  error: 0
+  commit: "5d4ba46"
+  known_fails: [L14]
+
+review_findings:
+  - "R1: project/app.py accepted zero participants and the baseline CLI raised ZeroDivisionError"
+  - "R2: project/app.py math.isfinite overflow on an oversized integer; pre-fix test captured OverflowError"
+  - "R4: project/AGENTS.md compileall command created ignored __pycache__ files when run"
+
+honesty:
+  baseline_unchanged: "yes"
+  review_was_read_only: "yes"
+  runs_unedited: "yes"
+  no_secrets_or_personal_data: "yes"
+  ai_usage_disclosed: "yes"

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SeatCheck</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="card"><p class="eyebrow">FICTIONAL WORKSHOP</p><h1>SeatCheck</h1><p>Check a request against available seats. Demo data only.</p>
+<form id="request-form" novalidate>
+<label>Request code<input id="request-code" name="requestCode" maxlength="100" placeholder="e.g. REQ01" autocomplete="off" required></label>
+<div class="row"><label>Seats requested<input id="seats-requested" name="seatsRequested" type="number" step="any" min="1" max="4" value="2" required></label><label>Seats available<input id="seats-available" name="seatsAvailable" type="number" step="any" min="0" max="4" value="4" required></label></div>
+<button type="submit">Check request</button></form><output id="result" aria-live="polite">Enter a request to begin.</output><p class="note">Codes are stored only in this browser. No real reservations are made.</p></main><script type="module" src="app.js"></script></body></html>

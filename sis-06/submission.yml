@@ -1,0 +1,53 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Tajikossov Nurbolsyn"
+  student_id: "24B032042"
+  group: "Monday 16:00–19:00"
+  github: "nurbos668"
+
+assistant:
+  tool: "Manus"
+  model: "not displayed"
+
+app:
+  name: "SeatCheck"
+  language: "javascript"
+  lowcode_platform: "LibreOffice Calc Community Edition"
+  starting_version: "new"
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 5
+  findings_confirmed: 4
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:
+  pass: 20
+  fail: 2
+  error: 0
+  commit: "1d627d9"
+  known_fails: [L13, L16]
+
+review_findings:
+  - "finding 1: code/app.js blank capacity coerced to zero before fix; Chromium retest now Invalid capacity"
+  - "finding 4: code/logic.js accepted seatsRequested=0 before validation guard; direct Node retest now Choose 1–4 seats"
+  - "report.md §8.1 / L13: phase minutes were not timed contemporaneously; measurements unavailable"
+  - "report.md §10 / L16: student-authored 150–200-word reflection is pending by assignment rule"
+
+honesty:
+  tests_written_first: "yes"
+  review_was_read_only: "yes"
+  simulated_never_passed: "yes"
+  only_own_systems_tested: "yes"
+  runs_unedited: "no"
+  no_secrets_or_personal_data: "yes"
+  ai_usage_disclosed: "yes"

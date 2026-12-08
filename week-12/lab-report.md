@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Starting point (`week-11`, `week-10`, `week-08` or `new`) | `week-11` (`origin/week-11`, app transferred unchanged before this contract) |
+| Starting point (`week-11`, `week-10`, `week-08` or `new`) | `week-11` |
 | Baseline commit — Part 1, step 5 | `9cd1de7` |
 | Code-based stack (language, framework, test runner) | TypeScript, React 18, Vite, Vitest |
-| Low-code builder | None: the student reports no suitable account/access; no builder project is claimed. |
-| Assistant (tool) | Manus coding assistant; Manus review/compare chat (model not displayed) |
+| Low-code builder | None selected; the student reports no suitable account or access. |
+| Assistant (tool) | Manus coding assistant and Manus comparison assistant |
 | Its exact model (with its version, or `not displayed`) | `not displayed` |
-| Where the code build ran (Bolt.new / my computer / Codespace) | Ubuntu sandbox, local Vite server at localhost:4173 |
+| Where the code build ran (Bolt.new / my computer / Codespace) | Ubuntu sandbox; Vite at `localhost:4173`; tested in local Chromium |
 
 ---
 
@@ -105,15 +105,21 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `src/validation.ts`: `validateAvailabilityInput()` | Parses 24-hour time strings, checks whole-number duration syntax, and converts form strings into typed request data. |
+| Availability calculation | `src/booking.ts`: `checkAvailability()` | Applies the ordered six-reason contract to start, duration, current time, blocked status, and fixed bookings; uses strict interval overlap. |
+| UI display | `src/App.tsx`: `App()` and `check()` | Provides inputs, invokes validation and calculation, then renders `isAvailable`, `reasonCode`, the message, and the unchanged booking list. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+cd week-12/app
+npm ci
+npm test
+npm run build
+npm run dev -- --host 0.0.0.0 --port 4173
 ```
+
+Observed after implementation: `npm test` passed 48 tests in 3 files; `npm run build` passed TypeScript and Vite production compilation. The browser run used the local dev server and Chromium.
 
 ### 4.3 The implementation prompt and the answer
 
@@ -121,14 +127,14 @@ What you sent, exactly (the deck's prompt with `[environment]` replaced, and the
 it):
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in the Week 12 React + TypeScript + Vite app at `/home/ubuntu/work/se-practice-week12/week-12/app`. Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+Implemented in `/home/ubuntu/work/se-practice-week12/week-12/app`. Added `src/validation.ts` to convert and validate raw form inputs separately from deterministic rules in `src/booking.ts`; updated `src/App.tsx` to use it and show status, `isAvailable`, `reasonCode`, and the result message; added `src/validation.test.ts`. Existing six acceptance criteria and fixed fictional booking data were left unchanged. Verification completed: `npm test` passed all 48 tests across 3 files, and `npm run build` passed (TypeScript plus Vite production build). Limitations: this remains a client-only demo with fictional in-memory bookings, a manually supplied current time, and no persistence or booking creation; tests cover decision logic and validation, not browser interaction or desktop/mobile rendering. No browser/device visual check was performed.
 ```
 
 ### 4.4 Every changed file, decided
@@ -137,13 +143,15 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `app/src/booking.ts` | Added the fixed B1/B2 Room A-101 contract, result type, ordered reason codes and `checkAvailability()` while retaining the older helper API. | accept | The ordered rules, strict boundaries, fixed data, and result shape match the shared contract; old tests remain. |
+| `app/src/App.tsx` | Replaced the old end-time flow with start and duration controls and outputs. | accept | Browser run displayed the expected decision; existing bookings stayed read-only. |
+| `app/src/booking.test.ts` | Added the contract T1–T8 checks and booking immutability assertion. | accept | Tests match the fixed cases and verify B1/B2 remain unchanged. |
+| `app/src/validation.ts` | Added conversion and form validation for time strings and integer duration syntax. | accept | Validation is separate from calculation and passes the observed invalid-input tests. |
+| `app/src/validation.test.ts` | Added valid-input, invalid-time, blank, decimal, and nonnumeric-duration checks. | accept | The new tests exercise form conversion and understandable validation failure. |
 
 ### 4.5 Desktop and narrow screens
 
-<!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
-     page works at phone width. Write below this line -->
+The real Chromium screenshots show the same T1 request at desktop width and 390-pixel narrow width. At the narrow width, the controls stack vertically, the decision card remains readable, and B1/B2 stay visible below it. The screen is taller and scrollable on mobile; no CSS change was needed for the captured layout.
 
 ---
 
@@ -153,22 +161,22 @@ is long):
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | None selected; no suitable account/access was available. |
+| Plan (must be a free one: say so) | No free plan was selected or used. |
+| Built-in AI used (`no`, or `yes` and for what) | No. |
+| Export (what is in `lowcode/`) | `lowcode/README.md` explains why there is no export; no project or data export exists. |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | Not configured; no builder project. |
+| Duration control | Not configured; no builder project. |
+| Room-status control | Not configured; no builder project. |
+| Current-time control | Not configured; no builder project. |
+| Bookings data (where B1 and B2 live) | Not configured; no builder project. |
+| Availability workflow (the rules, in order) | Not configured; no builder project. |
+| Expressions or scripts (paste each one) | None; no builder project or expressions. |
 
 ### 5.3 What the builder cannot implement
 
@@ -177,11 +185,11 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| No suitable free-builder account/access was available, so no builder capability could be assessed. | I did not claim an implementation; the `lowcode/README.md` records the missing access, and all low-code tests/security rows are marked NOT RUN or n/a. |
 
 ### 5.4 Incomplete, mocked or simulated
 
-<!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+There is no low-code build. No configuration, result, security check, or screenshot is simulated or hand-entered. No low-code test is counted as a pass.
 
 ---
 
@@ -192,14 +200,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | | | | NOT RUN |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | | | | NOT RUN |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | | | | NOT RUN |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | | | | NOT RUN |
-| T5 | 11:30, 121 min | validation error · `too_long` | | | | NOT RUN |
-| T6 | 08:00, 30 min | validation error · `past_time` | | | | NOT RUN |
-| T7 | 13:00, 60 min | Available · `available` | | | | NOT RUN |
-| T8 | run T1–T7, inspect bookings | B1 and B2 unchanged · `unchanged` | | | | NOT RUN |
+| T1 | 11:30, 60 min | Available · `available` | Available; `isAvailable: true`; `reasonCode: available`; “Room A-101 is available 11:30–12:30.” | PASS | NOT RUN — no builder/account or build. | NOT RUN |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | Unavailable; `isAvailable: false`; `reasonCode: overlap`; “This request overlaps an existing booking (10:00–11:00).” | PASS | NOT RUN — no builder/account or build. | NOT RUN |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | Unavailable; `isAvailable: false`; `reasonCode: room_blocked`; “Room A-101 is blocked.” | PASS | NOT RUN — no builder/account or build. | NOT RUN |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | Unavailable; `isAvailable: false`; `reasonCode: invalid_time`; duration message shown. | PASS | NOT RUN — no builder/account or build. | NOT RUN |
+| T5 | 11:30, 121 min | validation error · `too_long` | Unavailable; `isAvailable: false`; `reasonCode: too_long`; “A booking can last at most 120 minutes.” | PASS | NOT RUN — no builder/account or build. | NOT RUN |
+| T6 | 08:00, 30 min | validation error · `past_time` | Unavailable; `isAvailable: false`; `reasonCode: past_time`; “Choose a start time later than now.” | PASS | NOT RUN — no builder/account or build. | NOT RUN |
+| T7 | 13:00, 60 min | Available · `available` | Available; `isAvailable: true`; `reasonCode: available`; “Room A-101 is available 13:00–14:00.” It touches B2 at 14:00. | PASS | NOT RUN — no builder/account or build. | NOT RUN |
+| T8 | run T1–T7, inspect bookings | B1 and B2 unchanged · `unchanged` | After T1–T7, list remained B1 10:00–11:00 and B2 14:00–15:00. | PASS | NOT RUN — no builder/account or build. | NOT RUN |
 
 ---
 
@@ -211,25 +219,25 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | Not timed; no timer record. | Not run; no builder/account. |
+| Implementation | Not timed; no timer record. | Not run; no builder/account. |
+| Debugging | Not timed separately; no timer record. | Not run; no builder/account. |
+| Testing | Not timed; no timer record. | Not run; no builder/account. |
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 0/8; all eight are NOT RUN, not failures or simulated passes. |
+| Unresolved defects (a number) | 0 found in T1–T8; this is limited to the tested contract cases. | Not assessable; no implementation exists. |
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | Review the source diff and run Vitest/build; the implementation and tests are in `app/`. | No project or change exists to review. |
+| How it is exported | Source, package files, and tests are committed in the repository. | No builder export; see `lowcode/README.md`. |
+| How it is version-controlled | Git commits on `week-12`, with baseline and contract committed before implementation. | Not applicable; no builder project or export exists. |
 
 ### 7.4 Measured or impression
 
@@ -237,8 +245,9 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| The code UI returned the expected result for all eight manually run cases (8/8); the bookings remained B1 and B2. | measured |
+| With separate source files and Git diffs, the code rules are inspectable; no empirical low-code comparison is possible without a second build. | impression |
+| Phase time was not recorded and is not reconstructed. | measured |
 
 ---
 
@@ -248,14 +257,14 @@ Whole minutes, timed as you went.
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | Inspected the number/time controls, `validation.ts`, and JSX text rendering. Runtime `-5` returned `invalid_time`; Chromium rejected typed `abc` and `<img src=x onerror=alert(1)>` at the native number control. | ok | n/a | `validation.test.ts` covers nonnumeric text at the validation function; browser did not pass these strings to the app; zero image elements rendered. No `dangerouslySetInnerHTML` is used in `App.tsx`. |
+| Permissions and public sharing | Ran only the sandbox-local app; no public deployment or shared app URL exists. | ok | n/a | No builder project/account was available to inspect. |
+| Secrets | Inspected the local app source and project configuration; the schedule is fictional and no credential is used by the app. | ok | n/a | No secrets or personal booking data were needed for the local demo. |
+| Connector access | Checked the app implementation for data-source integrations. | ok | n/a | No connectors, database, or external data source are configured; no low-code app exists. |
+| Dependency and platform updates (SCA) | Ran full `npm audit` and `npm audit --omit=dev`. | issue | n/a | Full audit: 5 development-tree vulnerabilities (2 moderate, 1 high, 2 critical), including `vite`, `vitest`, `tinypool`, `esbuild`, and `@vitest/mocker`; production-only audit: 0. No low-code platform was selected. |
+| Safe manual runtime checks (DAST) | Tried `-5`, `abc`, and the image/event-handler string in the owned local UI; also checked bookings afterwards. | issue | n/a | `-5` returned `invalid_time`; native number input refused `abc` and the markup before app submission, so those two paths were not exercised by the UI; no image appeared and B1/B2 remained unchanged. |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes — only this sandbox-local code build was accessed; no third-party app or account was tested.
 
 ---
 
@@ -268,25 +277,29 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 0/8; NOT RUN | §6 browser results; no low-code build or screenshot exists. |
+| Build and repair time | Not recorded | Not run; not recorded | No timer records; low-code implementation was not attempted. |
+| Customization | Contract-specific TypeScript rules and UI are in separate source files. | Not assessable; builder not selected. | `src/booking.ts`, `src/validation.ts`, `src/App.tsx`; absence documented in `lowcode/README.md`. |
+| Security controls | Local client-only fictional data; 5 development-tree audit findings, 0 production-only findings; no auth/connectors. | Not assessable; no platform, project, or settings. | §8; `npm audit` and `npm audit --omit=dev`. |
+| Versioning / portability | Source/tests tracked in Git; local TypeScript/Vite build succeeded. | Not assessable; no export. | `week-12` commits and `npm run build`; no low-code artifact. |
+| Ongoing cost | No deployed service or recurring charge was measured. | Not assessable; no builder or plan selected. | No hosting, persistence, or paid service was configured; no cost data. |
 
 ### 9.2 The comparison prompt and the answer
 
-What you sent, exactly (the deck's prompt, then what you attached or pasted):
+The comparison assistant received the fixed contract, observed §6 results, the §7 time status, and the §8 review. It was told that low-code was not built, and that phase times were not recorded.
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+On the supplied evidence, the code implementation meets the contract in tested cases: 48 tests pass, the build passes, and manually run Chromium UI cases T1–T8 matched expected outputs; bookings remained B1/B2. However, that is not proof of all possible inputs or environments. No low-code builder/account was available: no platform was selected and its T1–T8 are NOT RUN, so correctness, maintainability, portability, cost, security, and speed cannot be compared empirically. Code phase times were not recorded and will not be estimated.
+
+Code maintainability has some observable structure (separate validation, booking logic, and UI; Git version control), but long-term change effort is unmeasured. Portability is unverified beyond the local Chromium build. Cost cannot be assessed without hosting, licensing, and operating-cost evidence. Security is limited: client-only fictional in-memory data, no login, connectors, or secrets; this does not establish platform security. npm audit found five development-dependency vulnerabilities (two moderate, one high, two critical), while production-only audit found zero; neither alone proves exploitability or overall security. Native inputs rejected tested `abc` and markup, but this does not establish safety for other entry paths.
+
+Risks and verification evidence: low-code correctness—build/project export and execute identical T1–T8, including ordered reasons and strict boundaries; maintainability/portability—inspect editable logic, exportability, and migrate/rebuild tests; cost—documented license, hosting, and usage charges; security—configuration/dependency review and tests for access control, injection, and data handling. These remain unverified; do not infer low-code is faster or more secure.
 ```
 
 ### 9.3 Its claims, checked
@@ -295,15 +308,16 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| The code implementation matched T1–T8 and retained B1/B2. | Ran all eight cases in local Chromium and checked the booking list after T8; the printed outcomes matched expected codes. | confirmed |
+| Full npm audit found five development-tree vulnerabilities, while production-only audit found zero. | Read the JSON summary from `npm audit` and `npm audit --omit=dev`. | confirmed |
+| Code maintainability is supported by separate validation, rule, and UI files, but future effort is unmeasured. | Inspected `validation.ts`, `booking.ts`, `App.tsx`, Git status/history; no future change-effort study was run. | plausible |
+| Low-code correctness, cost, and security cannot be compared empirically here. | Checked `lowcode/`; only the status README exists, with no builder, export, screenshot, test, or security configuration. | confirmed |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
-<!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+For this submission, I recommend the code-based version because its local UI passed 8/8 observed contract cases and kept both fixed bookings unchanged. The production build succeeded, and the rules, validation, and UI are separately inspectable in Git. This is a practical choice based on available evidence, not a measured claim that code is faster or safer than low-code. No timing comparison or second-build comparison was possible because no suitable low-code account was available.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -311,7 +325,9 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E3 | No genuine low-code build or working screenshot exists because no suitable builder access was available. |
+| L7 | Phase minutes were not timed, and low-code was not built; estimates were not reconstructed. |
+| L12 | The assignment requires an 80–150-word reflection written by the student without the assistant. It is intentionally left for the student. |
 
 ---
 

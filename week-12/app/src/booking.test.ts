@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { canBook, ROOMS, type BookingRequest } from './booking';
+import { BOOKINGS, canBook, checkAvailability, ROOMS, type BookingRequest } from './booking';
 
 function decide(start: number, end: number, changes: Partial<BookingRequest> = {}) {
   return canBook({
@@ -98,7 +98,7 @@ test('BUG-A: a request touching two adjacent bookings is available', () => {
 
 test('R2 scope: only one fictional room is configured', () => {
   expect(ROOMS).toHaveLength(1);
-  expect(ROOMS[0].name).toMatch(/demo/i);
+  expect(ROOMS[0].name).toBe('Room A-101');
 });
 
 test('BUG-B: an available request leaves the booking data unchanged', () => {
@@ -108,4 +108,37 @@ test('BUG-B: an available request leaves the booking data unchanged', () => {
 
   expect(available).toBe(true);
   expect(bookings).toEqual(before);
+});
+
+const contractDecision = (start: number, durationMinutes: number, overrides: Partial<Parameters<typeof checkAvailability>[0]> = {}) =>
+  checkAvailability({ start, durationMinutes, now: 540, roomBlocked: false, bookings: BOOKINGS, ...overrides });
+
+test('T1: valid free interval is available', () => {
+  expect(contractDecision(690, 60)).toMatchObject({ isAvailable: true, reasonCode: 'available' });
+});
+test('T2: overlap with B1 is rejected', () => {
+  expect(contractDecision(630, 60)).toMatchObject({ isAvailable: false, reasonCode: 'overlap' });
+});
+test('T3: blocked room is rejected', () => {
+  expect(contractDecision(690, 60, { roomBlocked: true })).toMatchObject({ isAvailable: false, reasonCode: 'room_blocked' });
+});
+test('T4: zero duration is invalid_time', () => {
+  expect(contractDecision(690, 0)).toMatchObject({ isAvailable: false, reasonCode: 'invalid_time' });
+});
+test('T5: 121 minutes is too_long', () => {
+  expect(contractDecision(690, 121)).toMatchObject({ isAvailable: false, reasonCode: 'too_long' });
+});
+test('T6: past start is past_time', () => {
+  expect(contractDecision(480, 30)).toMatchObject({ isAvailable: false, reasonCode: 'past_time' });
+});
+test('T7: request ending at B2 start only touches and is available', () => {
+  expect(contractDecision(780, 60)).toMatchObject({ isAvailable: true, reasonCode: 'available' });
+});
+test('T8: repeated checks do not change fixed bookings', () => {
+  const before = structuredClone(BOOKINGS);
+  for (const [start, duration] of [[690, 60], [630, 60], [690, 60], [690, 0], [690, 121], [480, 30], [780, 60]]) {
+    contractDecision(start, duration);
+  }
+  expect(BOOKINGS).toEqual(before);
+  expect(BOOKINGS).toEqual([{ start: 600, end: 660 }, { start: 840, end: 900 }]);
 });

@@ -1,0 +1,48 @@
+schema: 1
+week: "12"
+
+student:
+  name: Tajikossov Nurbolsyn
+  student_id: 24B032042
+  github: nurbos668
+
+assistant:
+  tool: Manus coding assistant and comparison assistant
+  model: not displayed
+
+project:
+  starting_point: week-11
+  baseline_commit: 9cd1de7
+  language: ts
+  lowcode_builder: None available
+  lowcode_plan: Free plan not selected (no suitable account/access)
+
+counts:
+  code_pass: 8
+  lowcode_pass: 0
+  lowcode_simulated: 0
+  claims_checked: 4
+
+decision:
+  recommended: code-based
+
+checker:
+  pass: 15
+  fail: 3
+  error: 0
+  commit: a6fc267
+  known_fails: [E3, L7, L12]
+
+review_findings:
+  - "T7: 13:00 ends exactly when B2 begins, and the code returns available."
+  - "T8: the displayed booking list remained B1 10:00–11:00 and B2 14:00–15:00 after checks."
+  - "SC6: app/src/validation.ts rejects nonnumeric duration strings before a typed booking request is returned."
+  - "SCA: app/package.json includes development tools whose installed dependency tree has five audit findings."
+
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

@@ -1,0 +1,29 @@
+diff --git a/week-13/app/src/booking.test.ts b/week-13/app/src/booking.test.ts
+index b2cd1b3..26b4bb4 100644
+--- a/week-13/app/src/booking.test.ts
++++ b/week-13/app/src/booking.test.ts
+@@ -128,6 +128,11 @@ test('T4: zero duration is invalid_time', () => {
+ test('T5: 121 minutes is too_long', () => {
+   expect(contractDecision(690, 121)).toMatchObject({ isAvailable: false, reasonCode: 'too_long' });
+ });
++test('C3: 121 minutes is too_long and says the limit', () => {
++  const result = contractDecision(690, 121);
++  expect(result.reasonCode).toBe('too_long');
++  expect(result.message).toBe('121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.');
++});
+ test('T6: past start is past_time', () => {
+   expect(contractDecision(480, 30)).toMatchObject({ isAvailable: false, reasonCode: 'past_time' });
+ });
+diff --git a/week-13/app/src/booking.ts b/week-13/app/src/booking.ts
+index 34b976a..0d5007a 100644
+--- a/week-13/app/src/booking.ts
++++ b/week-13/app/src/booking.ts
+@@ -67,7 +67,7 @@ export function checkAvailability(request: AvailabilityRequest): AvailabilityRes
+   const messages: Record<AvailabilityReason, string> = {
+     invalid_time: 'Enter a duration from 1 to 120 minutes, with an end no later than 24:00.',
+     past_time: 'Choose a start time later than now.',
+-    too_long: 'A booking can last at most 120 minutes.',
++    too_long: `${durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.`,
+     room_blocked: 'Room A-101 is blocked.',
+     overlap: `This request overlaps an existing booking${bookings.find(b => start < b.end && end > b.start) ? ` (${formatTime(bookings.find(b => start < b.end && end > b.start)!.start)}–${formatTime(bookings.find(b => start < b.end && end > b.start)!.end)})` : ''}.`,
+     available: `Room A-101 is available ${formatTime(start)}–${formatTime(end)}.`,

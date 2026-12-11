@@ -1,0 +1,48 @@
+schema: 1
+week: "13"
+
+student:
+  name: "Tajikossov Nurbolsyn"
+  student_id: "24B032042"
+  github: "nurbos668"
+
+assistant:
+  tool: "Manus AI assistant"
+  model: "not displayed"
+
+project:
+  starting_point: "week-12"
+  baseline_commit: "7c116bf"
+  language: "ts"
+
+workflow:
+  issues: [15, 16]
+  pull_request: 17
+  reviewer: "not supplied"
+  reviewed_pr: "not supplied"
+  decision: "no-merge"
+
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 3
+
+checker:
+  pass: 15
+  fail: 6
+  error: 0
+  commit: "901f5e5"
+  known_fails: [A1, E3, L1, L7, L8, L13]
+
+review_findings:
+  - "C3: the regression test must assert both too_long and the exact new message."
+  - "C2: the 120-minute boundary remains available after the wording change."
+  - "Gate: no human approval exists, so PR #17 stays open with NO MERGE."
+
+honesty:
+  not_self_approved: "yes"
+  reviewer_never_pushed: "yes"
+  booking_decisions_unchanged: "yes"
+  merged_only_through_gate: "yes"
+  outputs_unedited: "yes"
+  ai_usage_disclosed: "yes"

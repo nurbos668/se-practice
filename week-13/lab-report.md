@@ -403,6 +403,7 @@ All other repository files are read-only. Do not add dependencies or modify conf
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
+* 92b1cd7 week-13: document workflow and AI use
 * a805427 week-13: record issue and change evidence
 * 7c116bf week-13: baseline with README and .gitignore
 * ac44d72 Add gitignore

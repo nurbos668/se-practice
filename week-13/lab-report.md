@@ -436,6 +436,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | L8 | No classmate PR URL or student-authored review comments and decision have been supplied. |
 | L13 | The required 80–150-word reflection must be written by the student without the assistant. |
 
+The separate submission validator returned 13 PASS and 1 FAIL (D12): the reviewer username and classmate PR URL are missing. I did not invent either value.
+
 ---
 
 ## 10. Reflection

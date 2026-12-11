@@ -128,6 +128,11 @@ test('T4: zero duration is invalid_time', () => {
 test('T5: 121 minutes is too_long', () => {
   expect(contractDecision(690, 121)).toMatchObject({ isAvailable: false, reasonCode: 'too_long' });
 });
+test('C3: 121 minutes is too_long and says the limit', () => {
+  const result = contractDecision(690, 121);
+  expect(result.reasonCode).toBe('too_long');
+  expect(result.message).toBe('121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.');
+});
 test('T6: past start is past_time', () => {
   expect(contractDecision(480, 30)).toMatchObject({ isAvailable: false, reasonCode: 'past_time' });
 });

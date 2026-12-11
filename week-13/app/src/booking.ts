@@ -67,7 +67,7 @@ export function checkAvailability(request: AvailabilityRequest): AvailabilityRes
   const messages: Record<AvailabilityReason, string> = {
     invalid_time: 'Enter a duration from 1 to 120 minutes, with an end no later than 24:00.',
     past_time: 'Choose a start time later than now.',
-    too_long: 'A booking can last at most 120 minutes.',
+    too_long: `${durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.`,
     room_blocked: 'Room A-101 is blocked.',
     overlap: `This request overlaps an existing booking${bookings.find(b => start < b.end && end > b.start) ? ` (${formatTime(bookings.find(b => start < b.end && end > b.start)!.start)}–${formatTime(bookings.find(b => start < b.end && end > b.start)!.end)})` : ''}.`,
     available: `Room A-101 is available ${formatTime(start)}–${formatTime(end)}.`,
